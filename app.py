@@ -509,6 +509,11 @@ def explain_top_features(cleaned_text: str, model, vectorizer, top_k: int = 6):
     return pos_tokens, neg_tokens
 
 
+def clear_review_input():
+    """Callback executed before rerun so Streamlit never raises StreamlitWidgetAlreadyInstantiatedError."""
+    st.session_state["review_input"] = ""
+
+
 # -----------------------------------------------------------------------------
 # 4. SIDEBAR CONTROLS & MODEL METRICS
 # -----------------------------------------------------------------------------
@@ -628,9 +633,7 @@ with tab_single:
 
     c_btn1, c_btn2, _ = st.columns([1.4, 0.8, 3.8])
     analyze_clicked = c_btn1.button("🚀 Analyze Sentiment", type="primary", use_container_width=True)
-    if c_btn2.button("🧹 Clear", use_container_width=True):
-        st.session_state.review_input = ""
-        st.rerun()
+    c_btn2.button("🧹 Clear", on_click=clear_review_input, use_container_width=True)
 
     if analyze_clicked:
         if not user_review.strip():
